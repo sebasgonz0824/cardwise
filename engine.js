@@ -13,8 +13,8 @@ function categorize(t){const s=normalize([t.description,t.details,t.statementAs]
  const rules=[
  ['Dining',/(uber eats|grubhub|doordash|chipotle|mcdonald|chick.fil.a|checkers|raising cane|cheesecake|taco|pizza|steak.n.shak|first watch|restaurant|bj.srestauran|ceviche|senor taco|grk yeero|doner|blaze pizza|tst\*|toasted|meal delivery|fi[o]?rito|palace bar|sfiha|chuan fu|momoyaki|la tienda|gilgal food|rodi[l]+a|con sazon)/,'Merchant name suggests dining'],
  ['Cafes & Bakeries',/(dunkin|starbucks|blank street|coffee|cafe|patisserie|insomnia cook|spot of tea|bakery|hilton coffee|miami ice|menchie|ice cream|sweetgreen)/,'Merchant name suggests café, bakery or snack'],
- ['Groceries',/(publix|aldi|kroger|trader joe|whole foods|walmart neighbor|wal.mart neig|mercado|grocery|supermarket|vivari|materia toled)/,'Grocery merchant; issuer-specific supermarket eligibility still needs checking'],
- ['Superstores & Wholesale',/(walmart(?! neighbor)|wal.mart(?! neig)|target|costco|sam.s club|buc.ee.s|buc-ee)/,'Retail or convenience/wholesale chain; supermarket bonus is not presumed'],
+ ['Groceries',/(publix|aldi|kroger|trader joe|whole foods|mercado|grocery|supermarket|vivari|materia toled)/,'Grocery merchant; issuer-specific supermarket eligibility still needs checking'],
+ ['Superstores & Wholesale',/(walmart|wal.mart|target|costco|sam.s club|buc.ee.s|buc-ee)/,'Retail or convenience/wholesale chain; supermarket bonus is not presumed'],
  ['Gas & EV Charging',/(wawa fuel|shell|chevron|exxon|mobil |speedway|gas station|fuel|ev charging|tesla supercharg)/,'Gas or EV charging merchant'],
  ['Flights',/(delta air|american airlines|united air|jetblue|southwest air|airline|airways|ryanair|spirit airlines)/,'Airline merchant'],
  ['Hotels',/(hotel|hilton|marriott|hyatt|airbnb|booking\.com|expedia lodging)/,'Lodging merchant'],
