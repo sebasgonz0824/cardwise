@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare credit card rewards against your actual spending.">
+<title>CardWise — Find your card match</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./engine.js" defer></script>
+<script src="./catalog.js" defer></script>
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header><div class="shell top"><a class="brand" href="#upload"><span class="logo" aria-hidden="true">▰</span> CardWise<span class="brand-dot">.</span></a><a class="text-link" href="#upload">Card matcher</a></div></header>
+<main class="shell">
+<nav aria-label="Progress" class="steps"><a href="#upload" data-step="upload"><b>01</b><span>Upload statements</span></a><a href="#review" data-step="review"><b>02</b><span>Review spending</span></a><a href="#matches" data-step="matches"><b>03</b><span>View card matches</span></a></nav>
+<section id="upload" class="view">
+<div class="hero"><div><p class="eyebrow">THE CREDIT CARD MATCHER</p><h1>Find the card that<br> fits your <em>spending.</em></h1><p class="intro">Upload your transactions, check where your money goes, and see which cards could earn you the most back.</p></div><div class="hero-art" aria-hidden="true"><div class="hero-card back"></div><div class="hero-card front"><span>CARDWISE</span><i></i><small>● ● ● ● &nbsp; ● ● ● ● &nbsp; 0248</small><b>◉◉</b></div></div></div>
+<div class="upload-panel"><div><h2>Upload your statements</h2><p>Choose one or more CSV exports from your bank or card issuer.</p></div><label class="drop" id="drop"><span class="upload-icon" aria-hidden="true">↑</span><strong>Choose CSV files</strong><span>or drag them here</span><input type="file" id="files" accept=".csv,text/csv" multiple></label><p id="file-list" class="muted"></p><div class="settings"><label>Purchase amounts<select id="sign"><option value="positive">Positive (50.00)</option><option value="negative">Negative (-50.00)</option></select></label><button class="primary" id="analyze">Review spending</button><button class="plain" id="demo">Try sample data</button></div><p id="upload-status" role="status"></p><div class="privacy">Your files are processed in this browser.</div></div>
+</section>
+<section id="review" class="view" hidden>
+<p class="eyebrow">YOUR SPENDING</p><h1>Know where it goes.</h1><p class="intro">Review the categories and correct any transactions before comparing cards.</p>
+<div class="summary" id="summary"></div><div class="review-actions"><label>Months covered<input type="number" id="months" min="1" max="36" required value="1"></label><button class="primary" id="match-button">Find my card matches</button><a class="plain" href="#upload">Back to upload</a></div>
+<h2>Spending categories</h2><div id="categories" class="categories"></div>
+<h2>Transactions</h2><p id="import-summary" class="muted"></p><label>Filter by category<select id="filter"><option value="">All categories</option></select></label>
+<div class="table-scroll"><table><thead><tr><th>Date</th><th>Transaction</th><th>Amount</th><th>Category</th></tr></thead><tbody id="transactions"></tbody></table></div>
+</section>
+<section id="matches" class="view" hidden>
+<p class="eyebrow">YOUR CARD MATCHES</p><h1>Make your spending<br>work for you.</h1><p class="intro" id="match-intro"></p><div class="review-actions"><a class="plain" href="#review">Edit spending</a><label class="check"><input type="checkbox" id="no-fee"> No annual fee only</label></div>
+<div class="matches" id="cards"></div><p class="method">Estimates annualize the months you entered and subtract annual fees. Rewards depend on issuer merchant coding and eligibility. Estimates assume you pay in full and exclude interest, welcome bonuses, credits, and purchases requiring a specific portal or payment method. <a href="https://www.nerdwallet.com/credit-cards/compare" target="_blank" rel="noopener noreferrer">Explore more cards on NerdWallet</a>.</p>
+</section>
+</main>
+<footer><div class="shell">CardWise <span>·</span> Credit card rewards estimator</div></footer>
+</body></html>
