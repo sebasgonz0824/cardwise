@@ -5,7 +5,7 @@
  const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n);
  const state={statements:[],transactions:[],duplicates:0,months:1,stage:'import'};
  const stageNames=['import','analyze','recommend'];
- function navigate(stage){if(!stageNames.includes(stage))return;if(stage!=='import'&&!state.transactions.length)return;state.stage=stage;document.querySelectorAll('[data-stage]').forEach(node=>node.hidden=node.dataset.stage!==stage);el('results').hidden=!state.transactions.length;document.querySelectorAll('.journey-step').forEach(node=>{const active=node.dataset.go===stage;node.classList.toggle('active',active);node.setAttribute('aria-current',active?'step':'false');});el('upload-next').disabled=!state.transactions.length;el('journey').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
+ function navigate(stage){if(!stageNames.includes(stage))return;if(stage!=='import'&&!state.transactions.length)return;state.stage=stage;document.querySelectorAll('.hero,.steps,.research').forEach(node=>node.hidden=true);document.querySelectorAll('[data-stage]').forEach(node=>node.hidden=node.dataset.stage!==stage);el('results').hidden=!state.transactions.length;document.querySelectorAll('.journey-step').forEach(node=>{const active=node.dataset.go===stage;node.classList.toggle('active',active);node.setAttribute('aria-current',active?'step':'false');});el('upload-next').disabled=!state.transactions.length;el('journey').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}
  document.querySelectorAll('[data-go]').forEach(node=>node.addEventListener('click',()=>navigate(node.dataset.go)));
  el('upload-next').addEventListener('click',()=>navigate('analyze'));
  document.querySelectorAll('a[href="#import"]').forEach(node=>node.addEventListener('click',e=>{e.preventDefault();navigate('import');}));
@@ -27,6 +27,7 @@
  el('card-count').textContent=`${CREDIT_CARDS.length} verified issuer card models; terms checked December 2026. Rates exclude signup bonuses, points transfers and enrollment credits.`;
  }
  el('input-files').addEventListener('change',e=>importFiles([...e.target.files]));el('demo').onclick=()=>{try{reset();addStatements([importStatement(demoCSV,{filename:'synthetic-example.csv'})]);}catch(e){setMessage(e.message,true);}};el('clear').onclick=reset;el('months').onchange=render;
- navigate('import');
+ document.querySelectorAll('.journey-step').forEach(node=>node.classList.toggle('active',node.dataset.go==='import'));
+ document.querySelector('.brand').setAttribute('role','button');document.querySelector('.brand').tabIndex=0;const showHome=()=>{document.querySelectorAll('.hero,.steps,.research').forEach(node=>node.hidden=false);window.scrollTo({top:0,behavior:'smooth'});};document.querySelector('.brand').addEventListener('click',showHome);document.querySelector('.brand').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showHome();}});
  el('sign').onchange=()=>{if(state.statements.length)setMessage('The amount convention applies to newly uploaded files only. Clear and reimport to change existing statements.');};
 })();
