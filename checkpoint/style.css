@@ -140,3 +140,8 @@
 @media (max-width: 540px) {
   .podium { grid-template-columns: minmax(0, 1fr); }
 }
+
+#upload .settings { align-items: center; }
+#purchase-amounts-help { flex: 1 1 290px; max-width: 490px; margin: 0; }
+.upload-panel .sample-help { margin: 10px 0; }
+.sample-help .secondary-action { display: inline; min-height: 0; margin: 0; padding: 2px 0; }
