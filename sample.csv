@@ -1,9 +1,12 @@
-Date,Description,Amount
-2026-11-01,Publix,420
-2026-11-03,Chipotle,150
-2026-11-05,Shell,120
-2026-11-10,Hotel,100
-2026-11-12,Amazon,200
-2026-11-15,Restaurant,250
-2026-11-20,Transfer,500
-2026-11-25,Utilities,180
+Date,Description,Amount,Category,Country
+2026-08-03,Chipotle,28,Restaurant-Restaurant,UNITED STATES
+2026-08-07,Publix Super Market,170,Merchandise & Supplies-Groceries,UNITED STATES
+2026-08-08,Netflix,16,Communications-Cable & Internet Comm,UNITED STATES
+2026-08-15,Shell Fuel,55,Transportation-Fuel,UNITED STATES
+2026-08-18,Walgreens,24,Merchandise & Supplies-Pharmacies,UNITED STATES
+2026-08-30,Mobile Payment - Thank You,-300,,UNITED STATES
+2026-09-03,Chipotle,35,Restaurant-Restaurant,UNITED STATES
+2026-09-06,Publix Super Market,190,Merchandise & Supplies-Groceries,UNITED STATES
+2026-09-11,Spotify,12,Communications-Cable & Internet Comm,UNITED STATES
+2026-09-19,Cabify ES,24,Transportation-Other Transportation,SPAIN
+2026-09-24,Interest Charge on Pay Over Time Purchases,21,Fees & Adjustments-Fees & Adjustments,UNITED STATES
