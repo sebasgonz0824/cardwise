@@ -1,1 +1,24 @@
-const assert=require('node:assert/strict');const {parseCSV,classify,importCSV,rank}=require('./app');const fs=require('node:fs');assert.deepEqual(parseCSV('a,b\n"x,y","a""b"'),[['a','b'],['x,y','a"b']]);assert.equal(classify('Publix'),'Groceries');assert.equal(classify('Transfer'),'Excluded');let d=importCSV(fs.readFileSync(__dirname+'/sample.csv','utf8'),'positive');assert.equal(d.data.length,8);assert.equal(d.data.filter(x=>x.category==='Excluded').length,1);assert.equal(importCSV('Date,Description,Amount\n2026-01-01,Shell,-50','negative').data[0].category,'Gas');let r=rank({Groceries:1000},1);assert.equal(r.find(x=>x.name==='Grocery Plus').net,325);assert.equal(r.find(x=>x.name==='Everyday Flat').net,240);assert.ok(r.every((x,i)=>!i||r[i-1].net>=x.net));console.log('8 assertions passed');
+const assert=require('node:assert/strict');const fs=require('node:fs');const E=require('./engine');
+const fixture=fs.readFileSync(__dirname+'/sample.csv','utf8');
+const statement=E.importStatement(fixture,{filename:'demo.csv'});const t=statement.transactions;
+assert.equal(t.length,11);assert.equal(E.monthCount(t),2);
+const find=s=>t.find(x=>x.description.includes(s));
+assert.equal(find('Mobile Payment').category,E.EXCLUDED);
+assert.equal(find('Interest Charge').category,E.EXCLUDED);
+assert.equal(find('Chipotle').category,'Dining');
+assert.equal(find('Publix').category,'Groceries');
+assert.equal(find('Netflix').category,'Streaming');
+assert.equal(find('Cabify').category,'Rideshare & Taxis');
+assert.equal(find('Walgreens').category,'Drugstores');
+assert.equal(E.dedupe([statement,statement]).duplicates,11);
+assert.equal(E.parseCSV('a,b\n"c,d","e""f"')[1][0],'c,d');
+assert.equal(E.importStatement('Date,Description,Amount\n11/02/2026,Shell,-40',{sign:'negative'}).transactions[0].category,'Gas & EV Charging');
+assert.equal(E.importStatement('Date,Description,Amount\n11/02/2026,Shell,-40',{sign:'positive'}).transactions[0].category,E.EXCLUDED);
+const card=E.CREDIT_CARDS.find(x=>x.id==='bce');
+const grocery={date:'2026-11-02',amount:7000,category:'Groceries',country:'UNITED STATES',flag:false,description:'Publix',details:'',statementAs:''};
+const result=E.evaluateCard(card,[grocery],12);
+assert.equal(result.gross,190); // 3% for first $6k plus 1% remainder
+const supermarketExcluded={...grocery,amount:1000,category:'Superstores & Wholesale'};
+assert.equal(E.evaluateCard(card,[supermarketExcluded],12).gross,10);
+const scores=E.rank(t,2);assert.equal(scores.length,4);assert.ok(scores.every((x,i)=>!i||scores[i-1].net>=x.net));
+console.log('All 16 synthetic test checks passed');
