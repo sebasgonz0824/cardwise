@@ -27,3 +27,51 @@
   .category { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .category meter { margin-top: 4px; }
 }
+
+.next-step {
+  padding: 10px;
+  border: 1px solid #655286;
+  border-radius: 14px;
+  background: #262035;
+}
+.next-step-button {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.13rem;
+  box-shadow: 0 4px 14px #110a2666;
+}
+.next-step-button span {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #21173620;
+  font-size: .875rem;
+  white-space: nowrap;
+}
+.next-step-button:disabled {
+  cursor: wait;
+  opacity: .75;
+}
+.review-next-step {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  margin-bottom: 24px;
+}
+#review .review-actions { margin: 16px 0; }
+#upload-status:empty { display: none; }
+#upload-status { margin: 10px 0 0; }
+.secondary-action {
+  margin: 8px 0;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  text-underline-offset: 3px;
+  text-decoration: underline;
+}
+@media (max-width: 360px) {
+  .next-step-button { gap: 7px; padding-inline: 8px; font-size: 1rem; }
+}
