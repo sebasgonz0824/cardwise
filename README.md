@@ -1,26 +1,42 @@
 # CardWise | Personalized Credit Card Rewards Optimization
 
-An educational UCF IDS 4939 capstone prototype. Upload a **redacted CSV** of transactions or try the synthetic sample to explore estimated cash-back rewards based on existing spending.
+**Live demo:** https://sebasgonz0824.github.io/cardwise/
 
-## Features
-- CSV import with `Date`, `Description`, and `Amount` columns
-- Positive or negative purchase convention
-- Rule-based transaction categories, manual corrections, and transfer exclusions
-- Spending breakdown and annualized reward estimates
-- Ten **hypothetical** card profiles, including bonus rates, annual fees, and annual category caps
-- Client-side processing: statements stay in the user's browser and are not uploaded
+UCF IDS 4939 capstone research prototype by Sebastian Gonzalez-Saldarriaga. CardWise analyzes **existing** spending to estimate and explain which credit card may produce the highest **annual net cash-back rewards**, without encouraging additional purchases.
 
-## Try it
-Open `index.html` locally or serve with `python -m http.server 8000`, then select **Try sample statement** or upload a synthetic/redacted CSV. Set the number of complete months represented and check categories for accuracy.
+## What's new in v2
+- Select **multiple CSV statement exports at once** and add files later.
+- Detect Amex's **13-column activity format**, including Extended Details, Appears On Your Statement As, issuer Category, Country, and transaction Reference.
+- Categorize merchants using description, detailed text, issuer categories, and exclusions for payments, statement credits, interest, refunds and fees.
+- **25 categories** including dining, cafés, groceries, superstores, gas, travel, transit, streaming, drugstores, insurance, utilities and services.
+- Remove overlapping duplicate records when issuer reference identifiers match.
+- Edit transaction classifications, view explanations, and review low-confidence merchant matches.
+- Annualize spending over the observed number of calendar months, with manual correction.
+- Compare **four real U.S. credit card reward models** using issuer-published rules: Capital One Savor, Citi Double Cash, Chase Freedom Unlimited and Amex Blue Cash Everyday.
+- Apply category-specific rules, annual caps, country restrictions and exclusions for categories where rewards eligibility cannot be established.
+- Branded **illustrative** card graphics, links to official issuer terms, and clear model limitations.
+- All statement parsing and calculations happen in the browser; no files are uploaded to any backend.
 
-## Tests
-Run `node test.js` with Node.js 18 or newer. The test script checks CSV parsing, categorization, exclusions, annualization, rewards caps, and rankings.
+## Run locally
+Open `index.html` in your browser or run `python -m http.server 8000`. Select **Explore with sample data** or import a redacted/synthetic CSV.
 
-## Publish with GitHub Pages
-Open repository **Settings → Pages → Build and deployment**. Select **Deploy from a branch**, choose branch **main** and folder **/(root)**, then save. Once GitHub publishes the site, the expected URL is https://sebasgonz0824.github.io/cardwise/.
+## Test
+Run `node test.js` (Node.js 18+). Tests use only synthetic transaction data. **No user financial statements are in this repository.**
 
-## Limitations
-The ten card profiles are **fictional teaching examples**, not real issuer products or live offers. The MVP does not handle PDF uploads, interest charges, signup bonuses, approval eligibility, point valuation, or issuer merchant category coding. Calculations assume balances are repaid in full and spending patterns persist. Transaction classification is heuristic. Do not upload documents containing account numbers; use sample or redacted data. This project is educational, not financial advice.
+## Important financial limitations
+This is an educational prototype, not a recommendation to apply for a credit card. Issuer merchant-category coding (MCC) can differ from statement categories. Card-specific benefits such as 5% travel-portal bookings, enrollment credits, sign-up bonuses, valuable transfer partners, and eligibility criteria are intentionally excluded unless a transaction can be reliably established as eligible. Non-cash benefits are not monetized. Annualization assumes uploaded months represent future spending. U.S.-restricted Amex categories are not extrapolated to foreign purchases.
+
+Estimates assume balances are paid in full. **Interest can exceed rewards**, and the engine does not estimate approval odds, credit impact, APR or debt affordability. Review issuer terms before making decisions. Product terms reviewed December 10, 2026.
+
+## Supported uploads
+CSV exports with `Date`, `Description`, and `Amount`; special handling for Amex activity exports. PDF bank statements are **not** yet supported. Use the included synthetic `sample.csv`; avoid uploading files with sensitive personal details. No bank login is needed.
+
+## Sources
+- https://www.capitalone.com/credit-cards/savor/
+- https://www.citi.com/credit-cards/citi-double-cash-credit-card
+- https://creditcards.chase.com/cash-back-credit-cards/freedom/unlimited
+- https://www.americanexpress.com/us/credit-cards/card/blue-cash-everyday/
+- https://www.consumerfinance.gov/data-research/credit-card-data/
 
 ## AI use
-ChatGPT generated the initial prototype implementation, documentation, synthetic sample and automated tests from the student's capstone requirements. The student should independently review functionality, verify research claims and record actual modifications and testing before submission.
+ChatGPT assisted with requirements interpretation, code generation, testing, and documentation. All analyses of private uploaded financial statements were done locally to evaluate general parsing behavior, and **none of those files or their contents were committed to GitHub**.
