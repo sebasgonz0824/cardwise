@@ -120,17 +120,28 @@ function renderMatches() {
   $('match-intro').textContent = (usingDemo ? 'Sample results for ' : 'Estimated yearly rewards from ') + $('months').value + ' month(s) of activity, across ' + catalog.length + ' cards.';
   const matches = rank(totals,Number($('months').value),catalog).filter(card => !$('no-fee').checked || !card.fee);
   if (!matches[0]?.gross) { $('cards').textContent = 'Add eligible spending on the review screen to see matches.'; return; }
-  $('cards').innerHTML = matches.map((card,index) => {
+  const podiumSize = 3;
+  const renderCard = (card, place) => {
     const art = card.image ? '<img class="card-art" src="' + card.image + '" alt="' + card.name + ' card">' : '';
     const fallback = '<div class="card-art card-fallback"' + (card.image ? ' hidden' : '') + '>' + card.name + '</div>';
     const fit = card.breakdown.slice(0,2).map(item => item.key).join(' and ');
     const rewardLines = Object.entries(card.rates).map(([key,rate]) => '<li>' + rate * 100 + '% ' + key + (card.caps?.[key] ? ' on first ' + money(card.caps[key]) + '/yr' : '') + '</li>').join('');
-    return '<article class="match">' + (index === 0 ? '<div class="best">Top estimated match</div>' : '') +
-      art + fallback + '<h2>' + card.name + '</h2><div class="net">' + money(card.net) + ' <span>/ yr net</span></div>' +
+    const rankLabel = place === 1 ? 'Top estimated match' : place === 2 ? 'Second place' : 'Third place';
+    const badge = place ? '<div class="podium-badge"><span aria-hidden="true">' + place + '</span>' + rankLabel + '</div>' : '';
+    return '<article class="match"' + (place ? ' data-place="' + place + '"' : '') + '>' + badge +
+      art + fallback + '<h3>' + card.name + '</h3><div class="net">' + money(card.net) + ' <span>/ yr net</span></div>' +
       '<p>' + money(card.gross) + ' gross rewards · ' + money(card.fee) + ' annual fee</p>' +
       '<p><strong>Largest rewards:</strong> ' + fit + '</p><ul>' + rewardLines + '<li>' + card.base * 100 + '% base rewards</li></ul>' +
       '<a href="' + card.source + '" target="_blank" rel="noopener noreferrer">View card terms</a></article>';
-  }).join('');
+  };
+  const leaders = matches.slice(0,podiumSize);
+  const remaining = matches.slice(podiumSize);
+  const podium = '<section aria-labelledby="podium-title"><h2 id="podium-title">Top card matches</h2>' +
+    '<div class="podium">' + leaders.map((card,index) => renderCard(card,index + 1)).join('') + '</div></section>';
+  const otherCards = remaining.length ? '<section class="other-matches" aria-labelledby="other-matches-title">' +
+    '<h2 id="other-matches-title">Other card matches</h2><div class="matches">' +
+    remaining.map(card => renderCard(card)).join('') + '</div></section>' : '';
+  $('cards').innerHTML = podium + otherCards;
   for (const img of $('cards').querySelectorAll('img')) {
     const fallback = () => {img.hidden = true;img.nextElementSibling.hidden = false;};
     img.addEventListener('error',fallback);
